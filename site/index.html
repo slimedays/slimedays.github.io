@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slime Days</title>
+<meta name="description" content="Be a hungry little slime. Squish, eat, grow strong and survive. A cosy action roguelite for Android, coming soon.">
+<meta property="og:title" content="Slime Days">
+<meta property="og:description" content="Be a hungry little slime. Squish, eat, grow strong and survive!">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --ink: #3d2f52; --soft: #6b5a86; --pink: #ff7eb3; --pink-dark: #d0558f; --line: #8b74d8;
+    --round: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; font-family: var(--round); color: var(--ink);
+    background: linear-gradient(180deg, #e3dcff 0%, #fbe3f1 45%, #dff5ea 100%) fixed;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  a { color: #6a4fc2; }
+  main { width: 100%; max-width: 980px; padding: 40px 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 36px; }
+
+  /* 1. Title */
+  .title { text-align: center; }
+  .title img {
+    width: 104px; height: 104px; border-radius: 28px; display: block; margin: 0 auto 10px;
+    animation: squish 2.4s ease-in-out infinite; transform-origin: 50% 100%;
+    filter: drop-shadow(0 8px 12px #4a8a5a40);
+  }
+  @keyframes squish {
+    0%, 100% { transform: scale(1, 1) translateY(0); }
+    30% { transform: scale(1.08, .9); }
+    55% { transform: scale(.95, 1.07) translateY(-12px); }
+    75% { transform: scale(1.03, .97); }
+  }
+  h1 {
+    margin: 0; font-size: clamp(2.8rem, 9vw, 4.8rem); line-height: 1; letter-spacing: .02em;
+    color: var(--pink); -webkit-text-stroke: 3px #4a3a6a; paint-order: stroke fill; text-shadow: 0 6px 0 #4a3a6a2e;
+  }
+  h1 span { color: #ffe27a; }
+  .title p { margin: 12px 0 0; font-size: 1.2rem; font-weight: 600; color: var(--soft); }
+
+  /* 2. Carousel */
+  .carousel { width: 100%; }
+  .frame {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden;
+    border: 5px solid #fff; box-shadow: 0 14px 34px #6a4fc230; background: #cfc6f5;
+  }
+  .track { display: flex; height: 100%; transition: transform .5s ease; }
+  .track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+  .arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%;
+    border: 3px solid var(--line); background: #ffffffe6; color: var(--line); font-size: 1.5rem; font-weight: 800;
+    cursor: pointer; font-family: inherit; line-height: 1; box-shadow: 0 3px 0 var(--line);
+  }
+  .arrow:hover { background: #fff; }
+  .prev { left: 14px; } .next { right: 14px; }
+  .caption { text-align: center; font-weight: 700; color: var(--soft); margin: 14px 0 8px; min-height: 1.4em; }
+  .dots { display: flex; justify-content: center; gap: 8px; }
+  .dots button {
+    width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); background: #fff; padding: 0; cursor: pointer;
+    transition: transform .2s, background .2s;
+  }
+  .dots button.on { background: var(--pink); border-color: var(--pink-dark); transform: scale(1.25); }
+
+  /* 3. Coming soon */
+  .soon {
+    text-align: center; background: #fff; border: 4px solid var(--line); box-shadow: 0 6px 0 var(--line);
+    border-radius: 28px; padding: 22px 40px; max-width: 520px;
+  }
+  .soon h2 { margin: 0; font-size: 1.8rem; color: var(--pink-dark); }
+  .soon p { margin: 6px 0 0; color: var(--soft); font-weight: 600; }
+
+  footer { margin-top: auto; padding: 16px 20px 26px; text-align: center; color: var(--soft); font-size: .92rem; }
+
+  @media (max-width: 560px) {
+    main { padding-top: 28px; gap: 28px; }
+    .arrow { width: 38px; height: 38px; font-size: 1.2rem; }
+    .soon { padding: 18px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .title img { animation: none; } .track { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- 1. Title -->
+  <header class="title">
+    <img src="icon.png" alt="A happy green slime">
+    <h1>Slime <span>Days</span></h1>
+    <p>Be a hungry little slime. Squish, eat, grow strong and survive!</p>
+  </header>
+
+  <!-- 2. Carousel -->
+  <section class="carousel" aria-label="Screenshots">
+    <div class="frame">
+      <div class="track">
+        <img src="img/shot-01.jpg" alt="Call down Storm Surge">
+        <img src="img/shot-02.jpg" alt="Queen Ouroboros, one of the six Legends">
+        <img src="img/shot-03.jpg" alt="Comet Dive straight through the crowd">
+        <img src="img/shot-04.jpg" alt="Crack the water whip">
+        <img src="img/shot-05.jpg" alt="Boss fight: the Bog Mother">
+        <img src="img/shot-06.jpg" alt="Moonfang and its wolf pack pounce">
+        <img src="img/shot-07.jpg" alt="Golden powers from the Golden Slime">
+        <img src="img/shot-08.jpg" alt="Leave a Sticky Trail behind you">
+      </div>
+      <button class="arrow prev" aria-label="Previous screenshot">‹</button>
+      <button class="arrow next" aria-label="Next screenshot">›</button>
+    </div>
+    <p class="caption" aria-live="polite"></p>
+    <div class="dots"></div>
+  </section>
+
+  <!-- 3. Coming soon -->
+  <section class="soon">
+    <h2>Coming soon</h2>
+    <p>to Google Play · free · plays offline</p>
+  </section>
+
+</main>
+<footer>
+  Slime Days Studio · <a href="mailto:dev.slimedays@gmail.com">dev.slimedays@gmail.com</a> · <a href="privacy.html">Privacy policy</a>
+</footer>
+
+<script>
+  // Carousel: arrows, dots, swipe, arrow keys; turns by itself every 5 s until you touch it.
+  const track = document.querySelector('.track');
+  const slides = [...track.children];
+  const caption = document.querySelector('.caption');
+  const dots = document.querySelector('.dots');
+  let at = 0, timer = null;
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Screenshot ' + (i + 1));
+    b.onclick = () => { go(i); stop(); };
+    dots.appendChild(b);
+  });
+  function go(i) {
+    at = (i + slides.length) % slides.length;
+    track.style.transform = 'translateX(' + (-100 * at) + '%)';
+    caption.textContent = slides[at].alt;
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === at));
+  }
+  function stop() { clearInterval(timer); timer = null; }
+  document.querySelector('.prev').onclick = () => { go(at - 1); stop(); };
+  document.querySelector('.next').onclick = () => { go(at + 1); stop(); };
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { go(at - 1); stop(); }
+    if (e.key === 'ArrowRight') { go(at + 1); stop(); }
+  });
+  let x0 = null;
+  const frame = document.querySelector('.frame');
+  frame.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  frame.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { go(at + (dx < 0 ? 1 : -1)); stop(); }
+  });
+  go(0);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(at + 1), 5000);
+</script>
+</body>
+</html>
